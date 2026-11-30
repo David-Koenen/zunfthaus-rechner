@@ -657,9 +657,8 @@ body.admin .tile .add:active { transform: none; }
   function disarm() { document.querySelectorAll(".armed").forEach(function (b) { b.classList.remove("armed"); if (b.dataset.orig) b.textContent = b.dataset.orig; }); }
 
   $("clearBtn").addEventListener("click", function () {
-    var b = this;
-    if (b.classList.contains("armed")) { snap(); counts = {}; disarm(); renderMain(); buzz(); }
-    else if (itemCount(counts) > 0 || editingId) arm(b, "Sicher?");
+    if (itemCount(counts) === 0 && !editingId) return;
+    snap(); counts = {}; disarm(); renderMain(); buzz();
   });
   $("undoBtn").addEventListener("click", function () {
     if (!undoStack.length) return;
