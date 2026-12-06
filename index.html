@@ -514,7 +514,6 @@ body.admin .standsel { border-color: var(--gold); }
         { id: "wein",      icons: "🥂",   name: "Wein Graub. · Rosé",        price: 1300, color: "#8f1d2c", type: "becher" },
         { id: "schuss",    icons: "🥃",   name: "+ Schuss",                  price: 150,  color: "#c62828", type: "aufpreis" },
         { id: "limo",      icons: "",     name: "Limo · Wasser · Schorle · Shot", price: 350, color: "", type: "ohne" },
-        { id: "kaugummi",  icons: "",     name: "Kaugummi",                  price: 380,  color: "", type: "ohne" },
         { id: "pfand",     icons: "↩️",   name: "Pfand zurück",              price: 0,    color: "#1f6b52", type: "pfand" }
     ];
   }
@@ -570,6 +569,11 @@ body.admin .standsel { border-color: var(--gold); }
   function uid() { return "i" + Date.now().toString(36) + Math.random().toString(36).slice(2, 6); }
 
   var cfg = sanitize(load(KEY_CFG, null));
+  // einmalig: Kaugummi am Stapelhaus entfernen (auch wenn die Einstellung schon gespeichert ist)
+  if (!load("wmr.mig.stapelkaugummi", false)) {
+    cfg.stands.forEach(function (st) { if (st.id === "s2") st.items = st.items.filter(function (it) { return it.id !== "kaugummi"; }); });
+    save(KEY_CFG, cfg); save("wmr.mig.stapelkaugummi", true);
+  }
   function saveCfg() {
     if (!save(KEY_CFG, cfg)) toast("Speichern fehlgeschlagen. Ist das Logo zu groß?");
   }
