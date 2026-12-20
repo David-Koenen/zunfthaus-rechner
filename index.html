@@ -254,7 +254,7 @@ h1 { font-family: var(--display); font-weight: 800; font-size: 1.15rem; line-hei
 .adminbar .txt b { display: block; font-family: var(--display); font-size: 1rem; }
 .adminbar button { height: 42px; padding: 0 14px; border-radius: 10px; font-weight: 700; white-space: nowrap; background: rgba(127,127,127,0.25); color: inherit; }
 .adminbar button.go { background: var(--gold); color: #1a1204; }
-body.admin .bar, body.admin #undoBtn, body.admin #toHistMain, body.admin #toAdmin, body.admin #editBanner { display: none !important; }
+body.admin .bar, body.admin #undoBtn, body.admin #toHistMain, body.admin #toAdmin, body.admin #editBanner, body.admin .imprint { display: none !important; }
 body.admin .wrap { padding-bottom: 40px; }
 body.admin .tile { position: relative; }
 body.admin .tile .add { cursor: pointer; }
@@ -297,6 +297,12 @@ body.admin .tile .add:active { transform: none; }
 body.admin .standsel { border-color: var(--gold); }
 .hitem .stag { font-weight: 700; color: var(--ink); }
 .toast { position: fixed; left: 50%; bottom: calc(96px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); background: var(--ink); color: var(--bg); padding: 12px 18px; border-radius: 12px; font-weight: 600; z-index: 30; max-width: calc(100% - 32px); text-align: center; }
+.imprint { margin: 28px auto 0; text-align: center; color: var(--muted); font-size: 0.72rem; opacity: 0.6; }
+.imprint summary { display: inline-block; cursor: pointer; list-style: none; padding: 6px 10px; }
+.imprint summary::-webkit-details-marker { display: none; }
+.imprint[open] { opacity: 0.85; }
+.imprint p { margin: 2px 0 0; line-height: 1.5; user-select: text; -webkit-user-select: text; }
+.imprint a { color: inherit; }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } .add:active { transform: none; } }
 </style>
 </head>
@@ -319,6 +325,10 @@ body.admin .standsel { border-color: var(--gold); }
     </div>
     <div id="editBanner" class="editing" hidden><span>Du bearbeitest eine gespeicherte Bestellung</span><button id="editCancel">Abbrechen</button></div>
     <div class="grid" id="grid"></div>
+    <details class="imprint">
+      <summary>Impressum</summary>
+      <p>Dr. David Könen – Simplexia<br>Gotenring 44<br>50679 Köln<br>E-Mail: <a href="mailto:kontakt@simplexia.de">kontakt@simplexia.de</a></p>
+    </details>
   </div>
   <div class="bar">
     <div class="bar-in">
